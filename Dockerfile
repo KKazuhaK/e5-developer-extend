@@ -2,7 +2,7 @@
 # The build stage runs on the build machine and cross-compiles, so a
 # multi-platform build (linux/amd64, linux/arm64) needs no emulation.
 # Pinned: the golang image forces GOTOOLCHAIN=local, so go.mod's toolchain line is ignored here.
-FROM --platform=$BUILDPLATFORM golang:1.26.11@sha256:4165ee6bf3b7811fd7b40373290405c83d0167dcb87ee5f29c427cdcef45ff8f AS build
+FROM --platform=$BUILDPLATFORM golang:1.26.12@sha256:5f240956f965ebed294243ca174e775f8357e25d3a7bce8923d69c0909b08f7f AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
